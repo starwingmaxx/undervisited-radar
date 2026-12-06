@@ -52,7 +52,7 @@ export function rank(games: Game[]) {
     return { id: g.id, score: projection / (100000 - g.visits) };
   });
   return candidates.sort((a, b) => b.score - a.score)
-    .filter(g => g.score >= 0.75).slice(0, platform > 1.15 ? 10 : platform < 0.99 ? 3 : 7)
+    .filter(g => g.score >= 0.75).slice(0, platform > 1.15 ? 10 : platform < 0.99 ? 2 : 7)
     .map(g => g.id);
 }
 
